@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Employee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">Employee Profiles</span>
+    <nav><a href="index.html" aria-current="page">Add employee</a><a href="employees.html">All employees</a></nav>
+  </header>
+
+  <main class="container">
+    <h1>Add new employee</h1>
+    <div id="alert" class="alert" role="status" hidden></div>
+
+    <!-- Keep <select> options in sync with the lists in src/EmployeeValidator.php. -->
+    <form id="employee-form" class="card" novalidate>
+      <fieldset>
+        <legend>Personal details</legend>
+        <div class="grid">
+          <div class="field full">
+            <label for="name">Employee name *</label>
+            <input id="name" name="name" required minlength="2" maxlength="100" pattern="[\p{L} .'\-]{2,100}" autocomplete="name">
+            <small class="error" id="name-error"></small>
+          </div>
+          <div class="field">
+            <label for="gender">Gender *</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select…</option><option>Male</option><option>Female</option>
+            </select>
+            <small class="error" id="gender-error"></small>
+          </div>
+          <div class="field">
+            <label for="maritalStatus">Marital status *</label>
+            <select id="maritalStatus" name="maritalStatus" required>
+              <option value="">Select…</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option>
+            </select>
+            <small class="error" id="maritalStatus-error"></small>
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth *</label>
+            <input id="dob" name="dob" type="date" required>
+            <small class="error" id="dob-error"></small>
+          </div>
+          <div class="field">
+            <label for="nationality">Nationality *</label>
+            <input id="nationality" name="nationality" required minlength="2" maxlength="50" placeholder="e.g. Malaysian">
+            <small class="error" id="nationality-error"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contact</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="phone">Phone no. *</label>
+            <input id="phone" name="phone" type="tel" required pattern="\+?\d(?:[ \-]?\d){7,19}" placeholder="+60 12-345 6789" autocomplete="tel">
+            <small class="error" id="phone-error"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required maxlength="100" autocomplete="email">
+            <small class="error" id="email-error"></small>
+          </div>
+          <div class="field full">
+            <label for="address">Address *</label>
+            <textarea id="address" name="address" rows="3" required minlength="5" maxlength="255" autocomplete="street-address"></textarea>
+            <small class="error" id="address-error"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Employment</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="hireDate">Hire date *</label>
+            <input id="hireDate" name="hireDate" type="date" required>
+            <small class="error" id="hireDate-error"></small>
+          </div>
+          <div class="field">
+            <label for="department">Department *</label>
+            <select id="department" name="department" required>
+              <option value="">Select…</option>
+              <option>Engineering</option><option>Finance</option><option>Human Resources</option>
+              <option>Marketing</option><option>Operations</option><option>Sales</option>
+            </select>
+            <small class="error" id="department-error"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="reset" class="btn secondary">Clear</button>
+        <button type="submit" class="btn">Save employee</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="form.js"></script>
+</body>
+</html>

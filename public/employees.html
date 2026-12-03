@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Employees</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">Employee Profiles</span>
+    <nav><a href="index.html">Add employee</a><a href="employees.html" aria-current="page">All employees</a></nav>
+  </header>
+
+  <main class="container wide">
+    <div class="page-head">
+      <h1>All employees <span id="count" class="badge"></span></h1>
+      <input id="search" type="search" placeholder="Search name, email, department…" aria-label="Search employees">
+    </div>
+    <p id="status" class="muted" role="status">Loading…</p>
+    <div id="list" class="cards"></div>
+  </main>
+
+  <template id="card-tpl">
+    <article class="card profile">
+      <div class="profile-head">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <h2 data-f="name"></h2>
+          <span class="tag" data-f="department"></span>
+        </div>
+      </div>
+      <dl>
+        <dt>Email</dt><dd data-f="email"></dd>
+        <dt>Phone</dt><dd data-f="phone"></dd>
+        <dt>Gender</dt><dd data-f="gender"></dd>
+        <dt>Marital status</dt><dd data-f="maritalStatus"></dd>
+        <dt>Date of birth</dt><dd data-f="dob"></dd>
+        <dt>Nationality</dt><dd data-f="nationality"></dd>
+        <dt>Hire date</dt><dd data-f="hireDate"></dd>
+        <dt>Address</dt><dd data-f="address"></dd>
+      </dl>
+    </article>
+  </template>
+
+  <script>
+    const list = document.getElementById('list');
+    const statusEl = document.getElementById('status');
+    const tpl = document.getElementById('card-tpl');
+    const search = document.getElementById('search');
+    const fmt = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    let employees = [];
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const shown = employees.filter((e) => !q || [e.name, e.email, e.department, e.nationality].join(' ').toLowerCase().includes(q));
+      list.replaceChildren(...shown.map((e) => {
+        const card = tpl.content.cloneNode(true);
+        // textContent only: data came from users, never inject it as HTML
+        card.querySelectorAll('[data-f]').forEach((el) => {
+          const v = e[el.dataset.f];
+          el.textContent = el.dataset.f === 'dob' || el.dataset.f === 'hireDate' ? fmt(v) : v;
+        });
+        card.querySelector('.avatar').textContent = e.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+        return card;
+      }));
+      document.getElementById('count').textContent = employees.length;
+      statusEl.textContent = employees.length === 0 ? 'No employees yet. Add the first one!' : shown.length === 0 ? 'No employees match your search.' : '';
+      statusEl.hidden = !statusEl.textContent;
+    }
+
+    search.addEventListener('input', render);
+
+    fetch('api/employees.php')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((body) => { employees = body.data.reverse(); render(); })
+      .catch(() => { statusEl.textContent = 'Could not load employees. Please refresh.'; });
+  </script>
+</body>
+</html>

@@ -44,3 +44,47 @@ Simple php test to create and display employee profile
 - Clean code and good practise
 - Good UI UX
 
+
+---
+
+## Solution
+
+Plain PHP 8.1+ backend (REST API, JSON file storage) + HTML5/CSS/vanilla JS frontend. No dependencies.
+
+```
+public/              web root
+  index.html         add-employee form (HTML5 + JS validation)
+  employees.html     all employee profiles, with search
+  api/employees.php  REST API: GET (list), POST (create, 201 / 422 with field errors)
+src/
+  EmployeeValidator.php   backend validation rules
+  EmployeeRepository.php  JSON file storage (file-locked)
+data/employees.json  created on first save (git-ignored, outside web root)
+tests/validator_test.php
+```
+
+### Run
+
+```
+php -S localhost:8000 -t public
+```
+
+Open http://localhost:8000
+
+### Test
+
+```
+php -d zend.assertions=1 tests/validator_test.php
+php -d zend.assertions=1 tests/repository_test.php
+```
+
+### Screenshots
+
+Add employee form:
+![Form](screenshots/form.png)
+
+Frontend validation:
+![Validation](screenshots/form-validation.png)
+
+All employee profiles:
+![Employees](screenshots/employees.png)
